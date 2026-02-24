@@ -3,6 +3,8 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { BookingDetailClient } from "./booking-detail-client";
 
+export const dynamic = "force-dynamic";
+
 export default async function BookingDetailPage({
   params,
 }: {
