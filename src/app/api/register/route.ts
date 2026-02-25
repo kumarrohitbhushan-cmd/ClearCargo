@@ -37,8 +37,9 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ id: user.id, email: user.email }, { status: 201 });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Registration error:", error);
-    return NextResponse.json({ error: "Registration failed" }, { status: 500 });
+    const message = error?.message || "Registration failed";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
